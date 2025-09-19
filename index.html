@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Cube Drawer</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f0f0f0;
+      }
+      #my-canvas {
+        border: 2px dashed gray;
+        background: #fafafa;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <canvas id="my-canvas" width="400" height="300"></canvas>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("my-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function drawCube(cx, cy, width, height, length, lineWidth = 2) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.lineWidth = lineWidth;
+        ctx.strokeStyle = "pink";
+
+        const front = {
+          tl: { x: cx - width / 2, y: cy - height / 2 },
+          tr: { x: cx + width / 2, y: cy - height / 2 },
+          bl: { x: cx - width / 2, y: cy + height / 2 },
+          br: { x: cx + width / 2, y: cy + height / 2 },
+        };
+
+        const back = {
+          tl: { x: front.tl.x + length, y: front.tl.y - length / 2 },
+          tr: { x: front.tr.x + length, y: front.tr.y - length / 2 },
+          bl: { x: front.bl.x + length, y: front.bl.y - length / 2 },
+          br: { x: front.br.x + length, y: front.br.y - length / 2 },
+        };
+
+        function connect(a, b) {
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+        }
+
+        // front
+        ctx.beginPath();
+        connect(front.tl, front.tr);
+        connect(front.tr, front.br);
+        connect(front.br, front.bl);
+        connect(front.bl, front.tl);
+        ctx.stroke();
+
+        // back
+        ctx.beginPath();
+        connect(back.tl, back.tr);
+        connect(back.tr, back.br);
+        connect(back.br, back.bl);
+        connect(back.bl, back.tl);
+        ctx.stroke();
+
+        // sides
+        ctx.beginPath();
+        connect(front.tl, back.tl);
+        connect(front.tr, back.tr);
+        connect(front.bl, back.bl);
+        connect(front.br, back.br);
+        ctx.stroke();
+      }
+
+      function redrawCube() {
+        const w = 140;
+        const h = 160;
+        const l = 100;
+        const lw = 3;
+        drawCube(canvas.width / 3, canvas.height / 2, w, h, l, lw);
+      }
+
+      redrawCube();
+    </script>
+  </body>
+</html>
